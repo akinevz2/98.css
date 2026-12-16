@@ -58,13 +58,9 @@ function buildDocs() {
     </div>`;
   }
 
-  glob("docs/*", (err, files) => {
-    if (!err) {
-      files.forEach((srcFile) =>
-        fs.copyFileSync(srcFile, path.join("dist", path.basename(srcFile)))
-      );
-    } else throw "error globbing dist directory.";
-  });
+  glob.sync("docs/*").forEach((srcFile) =>
+    fs.copyFileSync(srcFile, path.join("dist", path.basename(srcFile)))
+  );
   fs.writeFileSync(
     path.join(__dirname, "/dist/index.html"),
     ejs.render(template, { getNewId, getCurrentId, example })
